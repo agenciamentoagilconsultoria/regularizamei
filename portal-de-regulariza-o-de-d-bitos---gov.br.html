@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Regularização de Débitos - Gov.br</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rawline:wght@400;700&display=swap');
+        body { font-family: 'Rawline', sans-serif; }
+        .gov-blue { background-color: #004a80; }
+        .gov-blue-dark { background-color: #00335a; }
+        .gov-yellow { background-color: #ffcc00; }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Header Gov.br -->
+    <header class="gov-blue text-white">
+        <div class="container mx-auto px-4 py-2 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="bg-white p-1 rounded">
+                    <img src="https://www.gov.br/governodigital/pt-br/identidade-visual/logo-govbr.png" alt="Gov.br" class="h-6">
+                </div>
+                <span class="text-sm font-bold hidden md:block">BRASIL</span>
+            </div>
+            <div class="flex items-center gap-4 text-xs">
+                <span class="cursor-pointer hover:underline">Acessibilidade</span>
+                <span class="cursor-pointer hover:underline">Contato</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sub-header / Navegação -->
+    <nav class="gov-blue-dark text-white py-3 border-t border-blue-900">
+        <div class="container mx-auto px-4">
+            <h1 class="text-lg font-semibold flex items-center gap-2">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                Portal de Regularização de Débitos MEI
+            </h1>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8 max-w-3xl">
+        
+        <!-- Alerta de Urgência -->
+        <div class="bg-yellow-100 border-l-4 border-yellow-500 p-4 mb-8 rounded shadow-sm flex items-start gap-3">
+            <i data-lucide="alert-triangle" class="text-yellow-600 w-6 h-6 flex-shrink-0"></i>
+            <p class="text-sm text-yellow-800">
+                <strong>Atenção:</strong> O Programa de Anistia Extraordinária para MEI encerra em breve. Regularize seus débitos agora para evitar a migração da dívida para o CPF e o bloqueio de contas bancárias.
+            </p>
+        </div>
+
+        <!-- Card de Consulta -->
+        <div id="step-1" class="bg-white rounded-lg shadow-md overflow-hidden border border-gray-200">
+            <div class="p-6 border-b border-gray-100 bg-gray-50">
+                <h2 class="text-xl font-bold text-gray-700">Consulta de Débitos e Anistia</h2>
+                <p class="text-sm text-gray-500">Insira seus dados para verificar a elegibilidade ao perdão de dívidas.</p>
+            </div>
+            
+            <form id="form-consulta" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">CNPJ do Microempreendedor</label>
+                    <input type="text" id="cnpj" placeholder="00.000.000/0000-00" required
+                        class="w-full p-3 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 outline-none transition-all">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Nome Completo do Titular</label>
+                    <input type="text" id="nome" placeholder="Digite seu nome completo" required
+                        class="w-full p-3 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 outline-none transition-all">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">E-mail de Contato</label>
+                    <input type="email" id="email" placeholder="exemplo@email.com" required
+                        class="w-full p-3 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 outline-none transition-all">
+                </div>
+                <button type="submit" class="w-full gov-blue text-white font-bold py-3 rounded hover:bg-blue-800 transition-colors flex justify-center items-center gap-2">
+                    <i data-lucide="search" class="w-5 h-5"></i>
+                    CONSULTAR DÉBITOS
+                </button>
+            </form>
+        </div>
+
+        <!-- Loading State (Hidden) -->
+        <div id="loading" class="hidden bg-white rounded-lg shadow-md p-12 text-center border border-gray-200">
+            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-700 mx-auto mb-4"></div>
+            <p class="text-gray-600 font-medium">Consultando base de dados da Receita Federal...</p>
+            <p class="text-xs text-gray-400 mt-2">Isso pode levar alguns segundos.</p>
+        </div>
+
+        <!-- Result State (Hidden) -->
+        <div id="step-2" class="hidden bg-white rounded-lg shadow-md overflow-hidden border border-gray-200">
+            <div class="p-6 border-b border-gray-100 bg-green-50">
+                <h2 class="text-xl font-bold text-green-700 flex items-center gap-2">
+                    <i data-lucide="check-circle" class="w-6 h-6"></i>
+                    Elegibilidade Confirmada!
+                </h2>
+                <p class="text-sm text-green-600">Seu CNPJ está apto para o Programa de Perdão de Dívidas 2026.</p>
+            </div>
+            
+            <div class="p-6 space-y-6">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="p-4 bg-gray-50 rounded border border-gray-200">
+                        <span class="text-xs text-gray-500 block uppercase font-bold">Dívida Total</span>
+                        <span class="text-2xl font-bold text-red-600">R$ 4.820,50</span>
+                    </div>
+                    <div class="p-4 bg-green-50 rounded border border-green-200">
+                        <span class="text-xs text-green-600 block uppercase font-bold">Com Desconto</span>
+                        <span class="text-2xl font-bold text-green-700">R$ 740,00</span>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
+                    <p class="text-sm text-blue-800 leading-relaxed">
+                        Para liberar a <strong>Quitação Imediata</strong> e a emissão da Certidão Negativa de Débitos (CND), é necessário o pagamento da taxa de processamento e homologação do sistema.
+                    </p>
+                </div>
+
+                <div class="flex flex-col gap-3">
+                     <button onclick="openCheckout()" class="w-full bg-green-600 text-white font-bold py-4 rounded-lg hover:bg-green-700 transition-all flex justify-center items-center gap-2 text-lg shadow-lg">
+                         <i data-lucide="credit-card" class="w-6 h-6"></i>
+                         PAGAR COM PIX OU CARTÃO
+                     </button>
+                    <p class="text-center text-xs text-gray-400">
+                        O link expira em 15 minutos devido à alta demanda do sistema.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="container mx-auto px-4 py-8 text-center text-gray-500 text-xs">
+        <p>© 2026 Governo Federal - Ministério da Economia - Secretaria da Receita Federal do Brasil</p>
+        <p class="mt-2">Este é um portal oficial de regularização tributária para Microempreendedores Individuais.</p>
+    </footer>
+
+    <script>
+        // Inicializa ícones Lucide
+        lucide.createIcons();
+
+        const form = document.getElementById('form-consulta');
+        const step1 = document.getElementById('step-1');
+        const loading = document.getElementById('loading');
+        const step2 = document.getElementById('step-2');
+
+        form.onsubmit = (e) => {
+            e.preventDefault();
+            
+            // Coleta de dados (simulação de envio para banco de dados)
+            const data = {
+                cnpj: document.getElementById('cnpj').value,
+                nome: document.getElementById('nome').value,
+                email: document.getElementById('email').value
+            };
+            console.log("Dados capturados:", data);
+
+            // Fluxo de transição
+            step1.classList.add('hidden');
+            loading.classList.remove('hidden');
+
+            setTimeout(() => {
+                loading.classList.add('hidden');
+                step2.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 3000);
+        };
+
+        function openCheckout() {
+            // Substitua a URL abaixo pelo seu link de checkout (Mercado Pago, Stripe, Kiwify, etc)
+            const checkoutUrl = "https://www.mercadopago.com.br/checkout/seu-link-aqui"; 
+            window.location.href = checkoutUrl;
+        }
+    </script>
+</body>
+</html>
